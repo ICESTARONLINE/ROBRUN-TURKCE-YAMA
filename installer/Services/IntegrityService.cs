@@ -86,7 +86,9 @@ public static class IntegrityService
         }
     }
 
-    public static Manifest VerifyPayloads(string workerPath)
+    public static Manifest VerifyPayloads(
+        string workerPath,
+        IReadOnlyDictionary<string, string>? hashOverrides = null)
     {
         var manifest = LoadManifest();
         if (manifest.Files.TryGetValue("tr_cache_worker.exe", out var workerHash))
@@ -95,11 +97,21 @@ public static class IntegrityService
         }
 
         var patchDir = Path.GetDirectoryName(workerPath) ?? AppContext.BaseDirectory;
-        foreach (var (file, hash) in manifest.Files)
+        foreach (var (file, manifestHash) in manifest.Files)
         {
             if (file.Equals("tr_cache_worker.exe", StringComparison.OrdinalIgnoreCase))
             {
                 continue;
+            }
+
+            var hash = manifestHash;
+
+            if (hashOverrides is not null &&
+                hashOverrides.TryGetValue(file, out var overrideHash) &&
+                !string.IsNullOrWhiteSpace(overrideHash))
+            {
+                // Siteden indirilen güncel paket: SHA-256'sı indirme anında doğrulandı
+                hash = overrideHash;
             }
 
             var beside = Path.Combine(patchDir, file);

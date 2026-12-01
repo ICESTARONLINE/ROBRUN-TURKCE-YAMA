@@ -30,10 +30,10 @@
         <RuntimeIdentifiers Condition="$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)')) &lt; 8">win10-x86;win10-x64;win10-arm64</RuntimeIdentifiers>
 
         <!-- VersionInfo / Authenticode metadata (SmartScreen itibari) -->
-        <Version>1.0</Version>
-        <AssemblyVersion>1.0.0.0</AssemblyVersion>
-        <FileVersion>1.0.0.0</FileVersion>
-        <InformationalVersion>1.0</InformationalVersion>
+        <Version>1.1</Version>
+        <AssemblyVersion>1.1.0.0</AssemblyVersion>
+        <FileVersion>1.1.0.0</FileVersion>
+        <InformationalVersion>1.1</InformationalVersion>
         <Company>ICESTAR</Company>
         <Authors>ICESTAR</Authors>
         <Product>ROB RUN Türkçe Yama</Product>

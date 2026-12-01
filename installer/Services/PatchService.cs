@@ -201,6 +201,11 @@ public sealed class PatchService
     {
         EnsureReady();
         EnsureGameNotRunning();
+
+        // Uzak çeviri paketi: yeni metinler varsa ~150 KB indirilir,
+        // aksi halde (çevrimdışı/hata) EXE'ye gömülü paket kullanılır.
+        PatchUpdateService.SyncAsync().GetAwaiter().GetResult();
+
         RunCacheWorker(requireInstalled: true, "--game", GameRoot!);
         if (!File.Exists(Path.Combine(AddressablesCacheDir, InbTrBundleFileName)) ||
             !File.Exists(Path.Combine(AddressablesCacheDir, TrBundleFileName)))
@@ -230,8 +235,15 @@ public sealed class PatchService
                 worker);
         }
 
-        // Bütünlük: worker + bundle SHA-256 (degistirilmis payload engeli)
-        IntegrityService.VerifyPayloads(worker);
+        // Bütünlük: worker + bundle SHA-256 (degistirilmis payload engeli).
+        // Siteden indirilen güncel paket kullanılıyorsa onun hash'i geçerlidir.
+        var hashOverrides = PatchUpdateService.ActiveSha256 is { Length: 64 } activeHash
+            ? new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                [TrBundleFileName] = activeHash
+            }
+            : null;
+        IntegrityService.VerifyPayloads(worker, hashOverrides);
 
         // Worker yalnizca bilinen argumanlarla: --game <secilen> veya --kaldir
         foreach (var a in args)
