@@ -1,8 +1,8 @@
-﻿{
-    "version": "1.0",
-    "sha256": "8D412830BB6A42E265D6C6AB7DF64F71AD21F76063AF6E84FE02424E142ADF26",
+{
+    "version": "1.1",
+    "sha256": "6C516BF66E848D4CEB813AAE948C8A0DF19C11C3D7FF171B17E4D0361DF801FB",
     "downloadUrl": "https://github.com/ICESTARONLINE/ROBRUN-TURKCE-YAMA/releases/latest/download/ROBRUN_TR.exe",
-    "notes": "ROB RUN Turkce Yama 1.0",
+    "notes": "ROB RUN Turkce Yama 1.1 - yeni sunucu secim ekrani, modlar ve yayinci gizleme metinleri (44 yeni + 9 guncellenen metin)",
     "product": "ROB RUN Turkce Yama",
     "publisher": "ICESTAR"
 }
